@@ -118,7 +118,7 @@ However, if you want to exeperience Tlessa as it is live, lets follow the next s
 
 ## Importing Data:
 	
-Run: `php artisan import:data`  
+Run: `php artisan import:game-data`  
 
 This will import all the data needed including setting up maps, game races, classes, items, quests and so much more. Its the base Tlessa game.
 
