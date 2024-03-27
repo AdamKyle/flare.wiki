@@ -95,6 +95,27 @@ ALLOWED_CHARACTER_EMAIL="youreemail@email.com"
 # When locked out, only allow this email to register and login.
 ```
 
+### Websockets and Horizon
+
+For the game to work you need to set up a couple aspects:
+
+```
+PUSHER_APP_ID=test
+PUSHER_APP_KEY=test
+PUSHER_APP_SECRET=test
+PUSHER_APP_CLUSTER=mt1
+PUSHER_HOST="127.0.0.1"
+PUSHER_PROTOCOL="http"
+// Does not matter what you put for values above ^
+
+VITE_APP_ENV="local"
+VITE_PUSHER_APP_KEY="${PUSHER_APP_KEY}"
+VITE_PUSHER_APP_CLUSTER="${PUSHER_APP_CLUSTER}"
+
+// You need a tiny mce api key, which can be gotten for free
+VITE_TINY_MCE_API_KEY=""
+```
+
 Now we have the .env setup. We can finish off with the easy stuff.
 
 ## Commands to run
@@ -132,6 +153,8 @@ Next, to login or create a new character you need to open a few terminal tabs fr
 	+ Starts the websocket server to allow speaking between back end and client. Tlessa makes use of a lot of broadcasting to make the game realtime.
 - php artisan horizon
 	+ Starts horizon and allows jobs to run. for example when you kill a creature there is a series of jobs that run for various things such as processing the fight and its rewards.
-- yarn watch (or dev/prod)
-	+ Compiles the assets. `watch` will recompile as you make changes, but does not support browser refresh.
+- yarn build
+	+ Compiles the assets.
+        + We cannot run yarn dev (which would run a watch command using vite) because the project use class components for react.
+
  
