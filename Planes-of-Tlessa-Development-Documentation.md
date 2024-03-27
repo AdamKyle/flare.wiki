@@ -1,6 +1,3 @@
-Here's the markdown with the corrections:
-
-```markdown
 # Development Setup
 
 It's important to note that Planes of Tlessa is not a framework for building your own games. While there is some ability in the Administration section to create new weapons, armor, and so on, the game has been designed around the central concept of what Tlessa is:
@@ -157,4 +154,3 @@ Next, to login or create a new character, you need to open a few terminal tabs f
 - yarn build
 	+ Compiles the assets.
         + We cannot run yarn dev (which would run a watch command using vite) because the project uses class components for React.
-```
